@@ -1,11 +1,11 @@
 const API_KEY = "my_secret_cricket_key_123";
 
 const authenticate = (req, res, next) => {
-    // Expect the api-key to be in the headers
-    const providedKey = req.headers['api-key'];
+    // Check the api-key in the headers or as a query parameter (?key=...)
+    const providedKey = req.headers['api-key'] || req.query.key;
 
     if (!providedKey) {
-        return res.status(401).json({ error: "Unauthorized. API key is missing." });
+        return res.status(401).json({ error: "Unauthorized. API key is missing. Add ?key=my_secret_cricket_key_123 to your URL." });
     }
 
     if (providedKey !== API_KEY) {
